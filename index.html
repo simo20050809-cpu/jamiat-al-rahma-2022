@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدول استهلاك الماء - جمعية الرحمة للتنمية</title>
+    <!-- خط Cairo للعربية -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0f172a;
+            --primary-blue: #1d4ed8;
+            --accent-cyan: #0ea5e9;
+            --bg-light: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+        }
+
+        /* الترويسة بنفس ألوان وتصميم الصورة الأولى */
+        .header-banner {
+            background: linear-gradient(135deg, #0ea5e9 0%, #1d4ed8 52%, #0f172a 100%);
+            border-radius: 24px;
+            padding: 24px 22px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 12px 30px -6px rgba(29, 78, 216, 0.38);
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* حاوية الشعار الدائري الأبيض */
+        .logo-wrapper {
+            width: 112px;
+            height: 112px;
+            background: #ffffff;
+            border-radius: 50%;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+            flex-shrink: 0;
+        }
+
+        .logo-wrapper svg {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+        }
+
+        .header-text {
+            text-align: center;
+            flex-grow: 1;
+            padding-right: 16px;
+        }
+
+        .header-text h1 {
+            font-size: 1.85rem;
+            font-weight: 900;
+            line-height: 1.28;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        }
+
+        .association-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.98rem;
+            font-weight: 700;
+        }
+
+        .yellow-dot {
+            width: 11px;
+            height: 11px;
+            background-color: #facc15;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px #facc15;
+        }
+
+        /* صندوق البحث للمواطنين */
+        .search-box {
+            background: var(--card-bg);
+            padding: 22px;
+            border-radius: 22px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .search-box label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+            font-size: 1.05rem;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-group input {
+            flex-grow: 1;
+            padding: 14px 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            outline: none;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent-cyan);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+        }
+
+        .input-group button {
+            background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+            color: white;
+            border: none;
+            padding: 0 26px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+        }
+
+        .input-group button:active {
+            transform: scale(0.96);
+        }
+
+        /* بطاقة عرض النتيجة */
+        .result-card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 24px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+            display: none;
+            animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            border-top: 5px solid var(--accent-cyan);
+            margin-bottom: 20px;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .subscriber-header {
+            border-bottom: 1px dashed #cbd5e1;
+            padding-bottom: 15px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .subscriber-name {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .subscriber-id {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 5px 14px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .detail-item {
+            background: #f8fafc;
+            padding: 14px 8px;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .detail-item span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .detail-item strong {
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            font-weight: 800;
+        }
+
+        .total-box {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border: 1.5px solid #86efac;
+            padding: 18px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-box span {
+            font-weight: 800;
+            color: #166534;
+            font-size: 1.1rem;
+        }
+
+        .total-box strong {
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: #15803d;
+        }
+
+        .status-msg {
+            text-align: center;
+            padding: 12px;
+            border-radius: 14px;
+            font-weight: 700;
+            display: none;
+            margin-top: 14px;
+            font-size: 0.92rem;
+        }
+
+        .error-msg {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .loading-msg {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+
+        .success-msg {
+            background: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+        }
+
+        /* زر لوحة المسؤول */
+        .admin-toggle {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .admin-toggle button {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            color: #334155;
+            padding: 10px 22px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .admin-toggle button:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        /* نافذة إدخال الرمز السري (Modal) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 22px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            animation: slideUp 0.25s ease;
+        }
+
+        .modal-box h3 {
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .modal-box p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .modal-box input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 1.25rem;
+            text-align: center;
+            letter-spacing: 3px;
+            font-weight: 800;
+            margin-bottom: 14px;
+            outline: none;
+        }
+
+        .modal-box input:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        /* لوحة تحكم المسؤول */
+        .admin-panel {
+            display: none;
+            background: #ffffff;
+            padding: 24px;
+            border-radius: 22px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-top: 18px;
+            border: 2px solid #bae6fd;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+        }
+
+        .admin-header h2 {
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-logout {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 7px 15px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .stat-card {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            padding: 12px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .stat-card span {
+            display: block;
+            font-size: 0.82rem;
+            color: #0369a1;
+            font-weight: 700;
+        }
+
+        .stat-card strong {
+            font-size: 1.3rem;
+            color: #0f172a;
+            font-weight: 900;
+        }
+
+        .admin-section {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .admin-section h3 {
+            font-size: 1.05rem;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+        }
+
+        .admin-section p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        /* منطقة رفع ملف CSV */
+        .file-upload-area {
+            border: 2px dashed #38bdf8;
+            background: #f0f9ff;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 12px;
+        }
+
+        .file-upload-area:hover {
+            background: #e0f2fe;
+            border-color: #0284c7;
+        }
+
+        .file-upload-area span {
+            display: block;
+            font-weight: 800;
+            color: #0369a1;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .file-upload-area small {
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+
+        .admin-actions-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            border: none;
+            cursor: pointer;
+            flex: 1;
+            min-width: 130px;
+            text-align: center;
+        }
+
+        .btn-blue {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-gray {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .btn-red {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* جدول عرض المشتركين داخل لوحة المسؤول */
+        .table-wrapper {
+            display: none;
+            margin-top: 14px;
+            max-height: 320px;
+            overflow-y: auto;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            background: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        th {
+            background: #1e3a8a;
+            color: white;
+            padding: 10px 6px;
+            position: sticky;
+            top: 0;
+        }
+
+        td {
+            padding: 8px 6px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .sync-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: #dcfce7;
+            color: #166534;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        footer {
+            margin-top: auto;
+            padding-top: 25px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        @media (max-width: 450px) {
+            .header-banner {
+                flex-direction: column;
+                text-align: center;
+                gap: 14px;
+            }
+            .header-text {
+                padding-right: 0;
+            }
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- الترويسة العلوية -->
+    <header class="header-banner">
+        <!-- الشعار الرسمي لجمعية الرحمة لتنمية (SVG مرسوم بدقة مطابق للصورة المرفقة) -->
+        <div class="logo-wrapper">
+            <svg viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#60a5fa"/>
+                        <stop offset="65%" stop-color="#bae6fd"/>
+                        <stop offset="100%" stop-color="#fef08a"/>
+                    </linearGradient>
+                    <linearGradient id="pondGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#38bdf8"/>
+                        <stop offset="100%" stop-color="#0369a1"/>
+                    </linearGradient>
+                    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#fde047"/>
+                        <stop offset="100%" stop-color="#f59e0b"/>
+                    </linearGradient>
+                    <!-- مسارات دائرية للنص العلوي والسفلي -->
+                    <path id="topTextArc" d="M 38,130 A 92,92 0 1,1 222,130" />
+                    <path id="bottomTextArc" d="M 28,135 A 102,102 0 0,0 232,135" />
+                    <clipPath id="innerCircleClip">
+                        <circle cx="130" cy="130" r="80"/>
+                    </clipPath>
+                </defs>
+
+                <!-- الإطار الخارجي الأزرق والأبيض -->
+                <circle cx="130" cy="130" r="124" fill="#ffffff" stroke="#1d6fa5" stroke-width="5"/>
+                <circle cx="130" cy="130" r="116" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+                <circle cx="130" cy="130" r="82" fill="#ffffff" stroke="#1d6fa5" stroke-width="3"/>
+
+                <!-- النص العلوي: جمعية الرحمة لتنمية -->
+                <text font-size="18.5" font-weight="900" fill="#0f3d5e" letter-spacing="0.5">
+                    <textPath href="#topTextArc" startOffset="50%" text-anchor="middle">جمعية الرحمة لتنمية</textPath>
+                </text>
+
+                <!-- النص السفلي: AL-RAHMA ASSOCIATION FOR DEVELOPMENT -->
+                <text font-size="9.6" font-weight="800" fill="#0f3d5e" letter-spacing="0.6">
+                    <textPath href="#bottomTextArc" startOffset="50%" text-anchor="middle">AL-RAHMA ASSOCIATION FOR DEVELOPMENT</textPath>
+                </text>
+
+                <!-- خطان فاصلان على اليمين واليسار -->
+                <line x1="25" y1="115" x2="25" y2="145" stroke="#1d6fa5" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="235" y1="115" x2="235" y2="145" stroke="#1d6fa5" stroke-width="2.5" stroke-linecap="round"/>
+
+                <!-- المشهد الداخلي داخل الدائرة -->
+                <g clip-path="url(#innerCircleClip)">
+                    <!-- السماء -->
+                    <rect x="45" y="45" width="170" height="170" fill="url(#skyGrad)"/>
+
+                    <!-- غيوم صغيرة -->
+                    <path d="M 75 72 Q 82 65 90 70 Q 98 66 104 72 Z" fill="#ffffff" opacity="0.85"/>
+                    <path d="M 140 65 Q 146 60 152 64 Q 158 61 163 65 Z" fill="#ffffff" opacity="0.8"/>
+
+                    <!-- الشمس المشرقة وأشعتها -->
+                    <circle cx="168" cy="105" r="24" fill="url(#sunGrad)"/>
+                    <g stroke="#fde047" stroke-width="2" opacity="0.75">
+                        <line x1="168" y1="70" x2="168" y2="77"/>
+                        <line x1="145" y1="80" x2="150" y2="85"/>
+                        <line x1="191" y1="80" x2="186" y2="85"/>
+                        <line x1="136" y1="100" x2="142" y2="101"/>
+                        <line x1="195" y1="100" x2="201" y2="101"/>
+                    </g>
+
+                    <!-- التلال البعيدة -->
+                    <path d="M 115 125 Q 150 98 182 115 Q 200 105 215 118 L 215 145 L 115 145 Z" fill="#ca8a04"/>
+                    <!-- التلال الخضراء -->
+                    <path d="M 45 122 Q 88 95 135 124 Q 175 108 215 122 L 215 155 L 45 155 Z" fill="#4d7c0f"/>
+                    <path d="M 45 132 Q 95 115 145 134 L 215 130 L 215 155 L 45 155 Z" fill="#65a30d"/>
+
+                    <!-- شجرة على اليسار -->
+                    <rect x="65" y="102" width="5" height="22" fill="#78350f"/>
+                    <circle cx="67" cy="94" r="14" fill="#15803d"/>
+                    <circle cx="59" cy="99" r="10" fill="#16a34a"/>
+                    <circle cx="75" cy="98" r="10" fill="#16a34a"/>
+
+                    <!-- أشجار صغيرة على اليمين -->
+                    <circle cx="188" cy="116" r="8" fill="#15803d"/>
+                    <circle cx="198" cy="119" r="6" fill="#16a34a"/>
+
+                    <!-- بركة الماء في الأسفل -->
+                    <rect x="45" y="148" width="170" height="65" fill="url(#pondGrad)"/>
+                    <path d="M 55 162 Q 95 157 135 162 T 205 160" stroke="#bae6fd" stroke-width="1.5" fill="none" opacity="0.7"/>
+
+                    <!-- البئر المبني بالحجارة -->
+                    <ellipse cx="114" cy="144" rx="26" ry="7" fill="#475569"/>
+                    <path d="M 88 144 L 88 164 Q 114 172 140 164 L 140 144 Q 114 151 88 144 Z" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+                    <!-- خطوط الحجارة -->
+                    <path d="M 88 151 Q 114 158 140 151" stroke="#334155" stroke-width="1.2" fill="none"/>
+                    <path d="M 88 158 Q 114 165 140 158" stroke="#334155" stroke-width="1.2" fill="none"/>
+                    <line x1="102" y1="147" x2="102" y2="154" stroke="#334155" stroke-width="1.2"/>
+                    <line x1="122" y1="147" x2="122" y2="154" stroke="#334155" stroke-width="1.2"/>
+                    <line x1="112" y1="154" x2="112" y2="161" stroke="#334155" stroke-width="1.2"/>
+
+                    <!-- المضخة اليدوية الزرقاء -->
+                    <rect x="108" y="96" width="12" height="48" rx="2" fill="#1d6fa5" stroke="#0f172a" stroke-width="1.3"/>
+                    <ellipse cx="114" cy="96" rx="8" ry="3" fill="#0284c7" stroke="#0f172a" stroke-width="1.2"/>
+                    <!-- صنبور المضخة -->
+                    <path d="M 120 112 L 138 112 Q 142 112 142 117 L 142 121 L 136 121 L 136 117 L 120 117 Z" fill="#1d6fa5" stroke="#0f172a" stroke-width="1.2"/>
+                    <!-- ذراع المضخة -->
+                    <path d="M 108 103 L 86 116 L 88 120 L 108 108 Z" fill="#334155" stroke="#0f172a" stroke-width="1"/>
+                    <!-- سلسلة ودلو معلق على اليسار -->
+                    <line x1="90" y1="118" x2="90" y2="132" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="2,1"/>
+                    <path d="M 84 132 L 96 132 L 94 144 L 86 144 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+
+                    <!-- تدفق الماء الصافي من الصنبور -->
+                    <path d="M 137 121 Q 136 135 138 150 L 142 150 Q 141 135 141 121 Z" fill="#e0f2fe" opacity="0.9"/>
+
+                    <!-- اليد التي تحمل الكوب/الدلو -->
+                    <path d="M 131 148 L 149 148 L 146 168 Q 140 171 134 168 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/>
+                    <ellipse cx="140" cy="148" rx="9" ry="2.5" fill="#7dd3fc" stroke="#334155" stroke-width="1"/>
+                    <!-- مقبض الكوب واليد -->
+                    <path d="M 148 152 Q 154 152 154 158 Q 154 163 147 163" fill="none" stroke="#334155" stroke-width="1.5"/>
+                    <path d="M 185 153 L 156 153 Q 150 153 150 158 Q 150 163 157 163 L 185 165 Z" fill="#f59e0b" stroke="#78350f" stroke-width="1.2"/>
+
+                    <!-- عبارة: توفير الماء الصالح للشرب -->
+                    <text x="130" y="185" font-size="8.5" font-weight="800" fill="#ffffff" text-anchor="middle" style="text-shadow: 0 1px 2px rgba(0,0,0,0.6);">توفير الماء الصالح للشرب</text>
+                </g>
+            </svg>
+        </div>
+
+        <div class="header-text">
+            <h1>جدول استهلاك الماء</h1>
+            <div class="association-badge">
+                <span class="yellow-dot"></span>
+                <span>جمعية الرحمة للتنمية</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- واجهة البحث للمواطنين -->
+    <div class="search-box">
+        <label for="searchInput">أدخل رقم العداد أو رقم المشترك:</label>
+        <div class="input-group">
+            <input type="text" id="searchInput" placeholder="أدخل الرقم هنا..." onkeypress="if(event.key==='Enter') searchSubscriber()">
+            <button onclick="searchSubscriber()">بحث</button>
+        </div>
+        <div id="statusMsg" class="status-msg"></div>
+    </div>
+
+    <!-- بطاقة عرض النتيجة -->
+    <div id="resultCard" class="result-card">
+        <div class="subscriber-header">
+            <div class="subscriber-name" id="resName">--</div>
+            <div class="subscriber-id">رقم: <span id="resId">--</span></div>
+        </div>
+
+        <div class="details-grid">
+            <div class="detail-item">
+                <span>الدليل السابق</span>
+                <strong id="resPrev">0</strong>
+            </div>
+            <div class="detail-item">
+                <span>الدليل الحالي</span>
+                <strong id="resCurr">0</strong>
+            </div>
+            <div class="detail-item">
+                <span>الفرق (الاستهلاك)</span>
+                <strong id="resDiff">0</strong>
+            </div>
+        </div>
+
+        <div class="total-box">
+            <span>المبلغ الواجب أداؤه:</span>
+            <strong><span id="resAmount">0</span> ريال</strong>
+        </div>
+    </div>
+
+    <!-- زر فتح لوحة المسؤول -->
+    <div class="admin-toggle" id="adminBtnContainer">
+        <button onclick="openPinModal()">🔐 لوحة المسؤول</button>
+    </div>
+
+    <!-- لوحة تحكم المسؤول (تفتح بعد إدخال الكود 20302030) -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-header">
+            <div>
+                <h2>🛠️ لوحة تحكم المسؤول</h2>
+                <span class="sync-badge" id="dataSourceBadge">في انتظار رفع اللائحة</span>
+            </div>
+            <button class="btn-logout" onclick="closeAdminPanel()">تسجيل الخروج</button>
+        </div>
+
+        <!-- ملخص الإحصائيات -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <span>إجمالي المشتركين</span>
+                <strong id="statTotalUsers">0</strong>
+            </div>
+            <div class="stat-card">
+                <span>مجموع المبالغ المستحقة</span>
+                <strong><span id="statTotalRevenue">0</span> ريال</strong>
+            </div>
+        </div>
+
+        <!-- استيراد ملف CSV مباشرة من الجهاز وحفظه سحابياً -->
+        <div class="admin-section">
+            <h3>📁 استيراد لائحة الاستهلاك (ملف CSV)</h3>
+            <p>
+                اختر ملف <strong>.csv</strong> من جهازك (ترتيب الأعمدة: <strong>الرقم، الاسم الكامل، الدليل السابق، الدليل الحالي، الفرق، المبلغ الواجب أداؤه</strong>). يتم الحفظ سحابياً وتحديث السيت فوراً لجميع المواطنين.
+            </p>
+            <input type="file" id="csvFileInput" accept=".csv,.txt" style="display: none;" onchange="handleFileUpload(event)">
+            <div class="file-upload-area" onclick="document.getElementById('csvFileInput').click()">
+                <span>اضغط هنا لاختيار ملف CSV من جهازك</span>
+                <small>يدعم الفاصلة (,) أو الفاصلة المنقوطة (;) واللغة العربية UTF-8</small>
+            </div>
+            <div id="adminStatusMsg" class="status-msg"></div>
+
+            <div class="admin-actions-row">
+                <button class="btn-action btn-blue" onclick="toggleSubscribersTable()">📋 عرض / إخفاء الجدول الكامل</button>
+                <button class="btn-action btn-gray" onclick="downloadSampleCSV()">⬇️ تحميل نموذج CSV فارغ</button>
+                <button class="btn-action btn-red" onclick="clearAllData()">🗑️ مسح اللائحة</button>
+            </div>
+
+            <!-- جدول معاينة جميع المشتركين -->
+            <div class="table-wrapper" id="tableWrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الرقم</th>
+                            <th>الاسم الكامل</th>
+                            <th>السابق</th>
+                            <th>الحالي</th>
+                            <th>الفرق</th>
+                            <th>المبلغ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- نافذة إدخال الكود السري 20302030 -->
+<div class="modal-overlay" id="pinModal">
+    <div class="modal-box">
+        <h3>🔐 دخول المسؤول</h3>
+        <p>المرجو إدخال الرمز السري للوصول إلى لوحة التحكم</p>
+        <input type="password" id="pinInput" placeholder="••••••••" inputmode="numeric" onkeypress="if(event.key==='Enter') verifyPin()">
+        <div id="pinError" class="status-msg error-msg" style="margin-bottom: 12px; margin-top: 0;">الرمز السري غير صحيح!</div>
+        <div class="modal-actions">
+            <button class="btn-confirm" onclick="verifyPin()">دخول</button>
+            <button class="btn-cancel" onclick="closePinModal()">إلغاء</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    جميع الحقوق محفوظة &copy; جمعية الرحمة للتنمية
+</footer>
+
+<!-- ربط Firebase للمزامنة السحابية الفورية بين جميع المستخدمين -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const ADMIN_PIN = "20302030";
+
+    let subscribersData = [];
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'al-rahma-water-app';
+
+    // تهيئة الاتصال السحابي Firebase Firestore
+    async function initCloudSync() {
+        try {
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (currentUser) {
+                    const registryDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'water_registry', 'main_list');
+                    onSnapshot(registryDocRef, (docSnap) => {
+                        if (docSnap.exists()) {
+                            const data = docSnap.data();
+                            if (data.subscribersJson) {
+                                const parsed = JSON.parse(data.subscribersJson);
+                                if (Array.isArray(parsed)) {
+                                    subscribersData = parsed;
+                                    updateUIStats(parsed.length > 0 ? "محدث سحابياً للجميع" : "اللائحة فارغة حالياً");
+                                }
+                            }
+                        } else {
+                            subscribersData = [];
+                            updateUIStats("في انتظار رفع اللائحة");
+                        }
+                    }, (err) => {
+                        console.warn("تنبيه المزامنة السحابية:", err);
+                    });
+                }
+            }
+        } catch (e) {
+            console.warn("يعمل حالياً بالوضع المحلي:", e);
+        }
+    }
+
+    // تحديث الإحصائيات والجدول في الواجهة
+    function updateUIStats(sourceLabel) {
+        document.getElementById('dataSourceBadge').textContent = sourceLabel;
+        document.getElementById('statTotalUsers').textContent = subscribersData.length;
+
+        const totalRev = subscribersData.reduce((sum, item) => {
+            const val = parseFloat(String(item.amount).replace(/[^\d.-]/g, ''));
+            return sum + (isNaN(val) ? 0 : val);
+        }, 0);
+        document.getElementById('statTotalRevenue').textContent = totalRev.toLocaleString('en-US');
+
+        renderAdminTable();
+    }
+
+    // تعبئة جدول المعاينة داخل لوحة المسؤول
+    function renderAdminTable() {
+        const tbody = document.getElementById('adminTableBody');
+        tbody.innerHTML = "";
+        subscribersData.forEach(sub => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong>${sub.id}</strong></td>
+                <td>${sub.name}</td>
+                <td>${sub.prev}</td>
+                <td>${sub.curr}</td>
+                <td>${sub.diff}</td>
+                <td><strong>${sub.amount} ريال</strong></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    // تحليل ملف CSV (يدعم الفاصلة والفاصلة المنقوطة وعلامات التنصيص)
+    function parseCSV(text) {
+        const cleanText = text.replace(/^\uFEFF/, '').trim();
+        const lines = cleanText.split(/\r?\n/);
+        const data = [];
+
+        for (let i = 0; i < lines.length; i++) {
+            const line = lines[i].trim();
+            if (!line) continue;
+
+            const sep = line.includes(';') ? ';' : ',';
+            const cols = line.split(sep).map(c => c.replace(/^"|"$/g, '').trim());
+
+            // تخطي سطر العناوين في البداية
+            if (i === 0 && (cols[0].includes("الرقم") || cols[0].toLowerCase().includes("id") || cols[0].includes("رقم"))) {
+                continue;
+            }
+
+            if (cols.length >= 6 && cols[0] !== "") {
+                data.push({
+                    id: cols[0],
+                    name: cols[1],
+                    prev: cols[2],
+                    curr: cols[3],
+                    diff: cols[4],
+                    amount: cols[5]
+                });
+            }
+        }
+        return data;
+    }
+
+    // استيراد ملف CSV من جهاز المسؤول وحفظه في السحابة
+    window.handleFileUpload = function(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = async function(e) {
+            const text = e.target.result;
+            const parsed = parseCSV(text);
+
+            if (parsed.length === 0) {
+                showAdminStatus("تعذر قراءة البيانات! تأكد من أن الملف بصيغة CSV ويحتوي على 6 أعمدة.", "error-msg");
+                return;
+            }
+
+            subscribersData = parsed;
+            updateUIStats("لائحة CSV محملة");
+            showAdminStatus(`تم استيراد ${parsed.length} مشترك! جاري الحفظ للجميع...`, "loading-msg");
+
+            if (db && currentUser) {
+                try {
+                    const registryDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'water_registry', 'main_list');
+                    await setDoc(registryDocRef, {
+                        subscribersJson: JSON.stringify(parsed),
+                        updatedAt: new Date().toISOString()
+                    });
+                    updateUIStats("محدث سحابياً للجميع");
+                    showAdminStatus(`تم حفظ ونشر لائحة (${parsed.length} مشترك) بنجاح لجميع الزوار!`, "success-msg");
+                } catch (err) {
+                    showAdminStatus(`تم تحديث القائمة محلياً (${parsed.length} مشترك).`, "success-msg");
+                }
+            } else {
+                showAdminStatus(`تم استيراد وتحديث (${parsed.length} مشترك) بنجاح!`, "success-msg");
+            }
+            event.target.value = "";
+        };
+        reader.readAsText(file, "UTF-8");
+    };
+
+    // مسح جميع البيانات من السحابة والواجهة
+    window.clearAllData = async function() {
+        subscribersData = [];
+        updateUIStats("اللائحة فارغة حالياً");
+        document.getElementById('resultCard').style.display = "none";
+
+        if (db && currentUser) {
+            try {
+                const registryDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'water_registry', 'main_list');
+                await setDoc(registryDocRef, {
+                    subscribersJson: JSON.stringify([]),
+                    updatedAt: new Date().toISOString()
+                });
+            } catch (e) {}
+        }
+        showAdminStatus("تم مسح اللائحة بنجاح. يمكنك رفع ملف CSV جديد في أي وقت.", "success-msg");
+    };
+
+    // البحث عن مشترك في الواجهة الرئيسية
+    window.searchSubscriber = function() {
+        const query = document.getElementById('searchInput').value.trim();
+        const resultCard = document.getElementById('resultCard');
+        const statusMsg = document.getElementById('statusMsg');
+
+        if (!query) {
+            resultCard.style.display = "none";
+            showUserStatus("المرجو إدخال رقم العداد أو المشترك أولاً.", "error-msg");
+            return;
+        }
+
+        if (subscribersData.length === 0) {
+            resultCard.style.display = "none";
+            showUserStatus("لم يتم نشر لائحة الاستهلاك بعد. المرجو المحاولة لاحقاً.", "error-msg");
+            return;
+        }
+
+        const found = subscribersData.find(sub => sub.id === query);
+
+        if (found) {
+            statusMsg.style.display = "none";
+            document.getElementById('resId').textContent = found.id;
+            document.getElementById('resName').textContent = found.name;
+            document.getElementById('resPrev').textContent = found.prev;
+            document.getElementById('resCurr').textContent = found.curr;
+            document.getElementById('resDiff').textContent = found.diff;
+            document.getElementById('resAmount').textContent = found.amount;
+            resultCard.style.display = "block";
+        } else {
+            resultCard.style.display = "none";
+            showUserStatus("لم يتم العثور على أي مشترك بالرقم (" + query + ").", "error-msg");
+        }
+    };
+
+    // التحقق من الرمز السري 20302030
+    window.openPinModal = function() {
+        document.getElementById('pinInput').value = "";
+        document.getElementById('pinError').style.display = "none";
+        document.getElementById('pinModal').style.display = "flex";
+        setTimeout(() => document.getElementById('pinInput').focus(), 100);
+    };
+
+    window.closePinModal = function() {
+        document.getElementById('pinModal').style.display = "none";
+    };
+
+    window.verifyPin = function() {
+        const entered = document.getElementById('pinInput').value.trim();
+        if (entered === ADMIN_PIN) {
+            window.closePinModal();
+            document.getElementById('adminBtnContainer').style.display = "none";
+            document.getElementById('adminPanel').style.display = "block";
+            updateUIStats(document.getElementById('dataSourceBadge').textContent);
+        } else {
+            document.getElementById('pinError').style.display = "block";
+            document.getElementById('pinInput').value = "";
+            document.getElementById('pinInput').focus();
+        }
+    };
+
+    window.closeAdminPanel = function() {
+        document.getElementById('adminPanel').style.display = "none";
+        document.getElementById('adminBtnContainer').style.display = "block";
+    };
+
+    window.toggleSubscribersTable = function() {
+        const wrapper = document.getElementById('tableWrapper');
+        wrapper.style.display = wrapper.style.display === "block" ? "none" : "block";
+    };
+
+    // تحميل ملف نموذج CSV فارغ بالعناوين المطلوبة فقط
+    window.downloadSampleCSV = function() {
+        const csvContent = "\uFEFFالرقم,الاسم الكامل,الدليل السابق,الدليل الحالي,الفرق,المبلغ الواجب أداؤه (ريال)\n";
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.setAttribute("download", "نموذج_لائحة_استهلاك_الماء_ريال.csv");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    };
+
+    function showUserStatus(msg, className) {
+        const el = document.getElementById('statusMsg');
+        el.className = "status-msg " + className;
+        el.textContent = msg;
+        el.style.display = "block";
+    }
+
+    function showAdminStatus(msg, className) {
+        const el = document.getElementById('adminStatusMsg');
+        el.className = "status-msg " + className;
+        el.textContent = msg;
+        el.style.display = "block";
+    }
+
+    window.onload = async () => {
+        updateUIStats("في انتظار رفع اللائحة");
+        await initCloudSync();
+    };
+</script>
+
+</body>
+</html>
